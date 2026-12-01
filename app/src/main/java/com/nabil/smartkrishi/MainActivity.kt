@@ -119,8 +119,9 @@ class MainActivity : ComponentActivity() {
                                 ).show()
                             },
                             onLogoutClick = {
+                                // The lambda is passed down to the ProfileScreen
                                 navController.navigate("login") {
-                                    popUpTo(0) { inclusive = true }
+                                    popUpTo(0) { inclusive = true } // Clears backstack
                                 }
                             }
                         )

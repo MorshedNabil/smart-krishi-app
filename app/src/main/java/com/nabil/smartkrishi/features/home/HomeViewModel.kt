@@ -56,6 +56,10 @@ class HomeViewModel(
     private val _userNameState = MutableStateFlow("User")
     val userNameState: StateFlow<String> = _userNameState.asStateFlow()
 
+    // ============== User Location State ==============
+    private val _userLocationState = MutableStateFlow<String?>(null)
+    val userLocationState: StateFlow<String?> = _userLocationState.asStateFlow()
+
     // Active fetch job handle to avoid duplicate concurrent API calls
     private var fetchWeatherJob: Job? = null
 
@@ -88,6 +92,12 @@ class HomeViewModel(
                 } else {
                     _userNameState.value = "User"
                 }
+            }
+        }
+
+        viewModelScope.launch {
+            userRepository.getUserLocationStream().collect { location ->
+                _userLocationState.value = location
             }
         }
     }

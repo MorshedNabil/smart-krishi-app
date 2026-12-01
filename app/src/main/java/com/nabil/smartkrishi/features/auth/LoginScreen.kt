@@ -437,17 +437,17 @@ fun LoginContent(
                 }
 
                 // Error Message if present
-                if (!uiState.errorMessage.isNullOrEmpty()) {
-                    Spacer(modifier = Modifier.height(16.dp))
-                    Text(
-                        text = uiState.errorMessage,
-                        color = Color(0xFFFF6B6B),
-                        fontSize = 16.sp,
-                        modifier = Modifier.align(Alignment.CenterHorizontally)
-                    )
-                }
-
-                Spacer(modifier = Modifier.height(24.dp))
+//                if (!uiState.errorMessage.isNullOrEmpty()) {
+//                    Spacer(modifier = Modifier.height(16.dp))
+//                    Text(
+//                        text = uiState.errorMessage,
+//                        color = Color(0xFFFF6B6B),
+//                        fontSize = 16.sp,
+//                        modifier = Modifier.align(Alignment.CenterHorizontally)
+//                    )
+//                }
+//
+//                Spacer(modifier = Modifier.height(24.dp))
             }
         }
     }

@@ -64,6 +64,7 @@ class ProfileViewModel(
             } finally {
                 withContext(Dispatchers.Main) {
                     _uiState.update { it.copy(isLoggingOut = false) }
+                    // Executes lambda defined in MainActivity and passed from ProfileScreen (Stateful Composable)
                     onLogoutComplete()
                 }
             }

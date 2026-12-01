@@ -17,6 +17,9 @@ interface UserDao {
     @Query("SELECT * FROM users LIMIT 1")
     fun getUserFlow(): Flow<UserEntity?>
 
+    @Query("SELECT v.name || ', ' || v.districtName FROM users u INNER JOIN villages v ON u.village_id = v.id LIMIT 1")
+    fun getUserLocationFlow(): Flow<String?>
+
     @Query("SELECT * FROM users LIMIT 1")
     suspend fun getUser(): UserEntity?
 
