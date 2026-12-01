@@ -37,6 +37,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.nabil.smartkrishi.R
+import com.nabil.smartkrishi.features.bank.BankScreen
 import com.nabil.smartkrishi.features.home.HomeScreen
 import com.nabil.smartkrishi.ui.theme.BackgroundCream
 import com.nabil.smartkrishi.ui.theme.KantumruyPro
@@ -176,12 +177,9 @@ fun OnBoardScreen(
                 )
             }
             composable(Screen.BankLoan.route) {
-                Box(
-                    modifier = Modifier.fillMaxSize(),
-                    contentAlignment = Alignment.Center
-                ) {
-                    Text("Bank Loan Screen")
-                }
+                BankScreen(
+                    bottomPadding = paddingValues.calculateBottomPadding()
+                )
             }
             composable(Screen.MyProducts.route) {
                 Box(
