@@ -56,6 +56,13 @@ class UserRepository @JvmOverloads constructor(
     }
 
     /**
+     * Observes user's stored village and district location from Room DB as a reactive stream.
+     */
+    fun getUserLocationStream(): Flow<String?> {
+        return userDao.getUserLocationFlow()
+    }
+
+    /**
      * Fetches current user profile from GET /auth/accounts/me/ API and caches it into Room DB.
      */
     suspend fun refreshUserProfile(): Result<User> {

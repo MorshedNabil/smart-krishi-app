@@ -66,6 +66,7 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
@@ -192,7 +193,9 @@ fun WeatherCard(
 
             ) {
                 Row(
-                    verticalAlignment = Alignment.CenterVertically
+                    verticalAlignment = Alignment.CenterVertically,
+                    modifier = Modifier
+                        .weight(1f, fill = false)
                 ) {
                     Box(
                         modifier = Modifier
@@ -216,8 +219,10 @@ fun WeatherCard(
                             fontWeight = FontWeight.Normal,
                             fontFamily = KantumruyPro
                         ),
-
-                        modifier = Modifier.padding(horizontal = 8.dp)
+                        modifier = Modifier
+                            .padding(horizontal = 8.dp),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
                     )
                 }
 
@@ -931,12 +936,14 @@ fun HomeScreen(
     }
 
     val userName by viewModel.userNameState.collectAsStateWithLifecycle()
+    val userLocation by viewModel.userLocationState.collectAsStateWithLifecycle()
 
     HomeScreen(
         modifier = modifier,
         uiState = uiState,
         weatherState = weatherState,
         userName = userName,
+        userLocation = userLocation,
         date = dateState.date,
         isErrorDismissed = isErrorDismissed,
         bottomPadding = bottomPadding,
@@ -961,6 +968,7 @@ fun HomeScreen(
     uiState: HomeUiState,
     weatherState: WeatherUIState = WeatherUIState(),
     userName: String = "User",
+    userLocation: String? = null,
     date: String,
     isErrorDismissed: Boolean = false,
     bottomPadding: Dp = 0.dp,
@@ -976,7 +984,13 @@ fun HomeScreen(
 
     // Extract fetched weather data from weatherState
     val weather = weatherState.weather
-    val locationText = if (weather != null && weather.location.isNotBlank() && weather.location != "default") weather.location else "Rahitpur, Panchagar, Rangpur"
+    val locationText = if (weather != null && weather.location.isNotBlank() && weather.location != "default") {
+        weather.location
+    } else if (!userLocation.isNullOrBlank()) {
+        userLocation
+    } else {
+        "Location unavailable"
+    }
     val tempText = weather?.temperature?.toInt()?.toString() ?: "25"
     val humidityText = weather?.relativeHumidity?.toInt()?.toString() ?: "17"
     val sunriseText = weather?.dailyForecasts?.firstOrNull()?.sunrise?.ifBlank { "05:00 AM" } ?: "05:00 AM" // from dailyForecasts list only take today's sunrise data using firstOrNull()

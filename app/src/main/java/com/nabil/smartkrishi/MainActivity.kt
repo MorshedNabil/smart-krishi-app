@@ -19,6 +19,7 @@ import com.nabil.smartkrishi.data.repository.LocationRepository
 import com.nabil.smartkrishi.data.security.TokenManager
 import com.nabil.smartkrishi.features.auth.LoginScreen
 import com.nabil.smartkrishi.features.auth.SignUpScreen
+import com.nabil.smartkrishi.features.bank.BankScreen
 import com.nabil.smartkrishi.features.profile.ProfileScreen
 import com.nabil.smartkrishi.navigation.OnBoardScreen
 import com.nabil.smartkrishi.ui.theme.SmartKrishiTheme
@@ -119,9 +120,29 @@ class MainActivity : ComponentActivity() {
                                 ).show()
                             },
                             onLogoutClick = {
+                                // The lambda is passed down to the ProfileScreen
                                 navController.navigate("login") {
-                                    popUpTo(0) { inclusive = true }
+                                    popUpTo(0) { inclusive = true } // Clears backstack
                                 }
+                            }
+                        )
+                    }
+
+                    composable("bank") {
+                        BankScreen(
+                            onLoanClick = { loan ->
+                                Toast.makeText(
+                                    this@MainActivity,
+                                    "Viewing ${loan.loanTitle} (${loan.bankName})",
+                                    Toast.LENGTH_SHORT
+                                ).show()
+                            },
+                            onHelpClick = {
+                                Toast.makeText(
+                                    this@MainActivity,
+                                    "Agriculture loan support & info",
+                                    Toast.LENGTH_SHORT
+                                ).show()
                             }
                         )
                     }
