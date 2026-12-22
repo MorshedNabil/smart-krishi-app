@@ -12,7 +12,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyRow
@@ -21,17 +20,24 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.automirrored.outlined.HelpOutline
+import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
@@ -94,7 +100,6 @@ fun BankContent(
         modifier = modifier
             .fillMaxSize()
             .background(BackgroundCream)
-            .safeDrawingPadding()
     ) {
         Column(
             modifier = Modifier
@@ -102,7 +107,7 @@ fun BankContent(
                 .verticalScroll(rememberScrollState())
                 .padding(horizontal = 24.dp)
         ) {
-            Spacer(modifier = Modifier.height(16.dp))
+            Spacer(modifier = Modifier.height(12.dp))
 
             // --- Top Header Section ---
             BankTopHeader(
@@ -134,13 +139,21 @@ fun BankContent(
 
             Spacer(modifier = Modifier.height(16.dp))
 
-            // --- Bank Loans List ---
-            uiState.filteredLoans.forEach { loan ->
-                BankLoanCard(
-                    loan = loan,
-                    onClick = { onLoanClick(loan) }
+            // --- Bank Loans List or Empty State ---
+            if (uiState.filteredLoans.isNotEmpty()) {
+                uiState.filteredLoans.forEach { loan ->
+                    BankLoanCard(
+                        loan = loan,
+                        onClick = { onLoanClick(loan) }
+                    )
+                    Spacer(modifier = Modifier.height(16.dp))
+                }
+            } else {
+                EmptySearchState(
+                    query = uiState.searchQuery,
+                    onClearSearch = { onSearchQueryChange("") }
                 )
-                Spacer(modifier = Modifier.height(16.dp))
+                Spacer(modifier = Modifier.height(24.dp))
             }
 
             Spacer(modifier = Modifier.height(16.dp))
@@ -148,7 +161,7 @@ fun BankContent(
             // --- Footer Info Text ---
             BankFooterInfo()
 
-            Spacer(modifier = Modifier.height(32.dp + bottomPadding))
+            Spacer(modifier = Modifier.height(16.dp + bottomPadding))
         }
     }
 }
@@ -214,6 +227,8 @@ fun BankSearchBar(
     query: String,
     onQueryChange: (String) -> Unit
 ) {
+    val keyboardController = LocalSoftwareKeyboardController.current
+
     OutlinedTextField(
         value = query,
         onValueChange = onQueryChange,
@@ -234,6 +249,17 @@ fun BankSearchBar(
                 tint = Color(0xFF6B7280)
             )
         },
+        trailingIcon = {
+            if (query.isNotEmpty()) {
+                IconButton(onClick = { onQueryChange("") }) {
+                    Icon(
+                        imageVector = Icons.Default.Close,
+                        contentDescription = "Clear search",
+                        tint = Color(0xFF6B7280)
+                    )
+                }
+            }
+        },
         singleLine = true,
         shape = RoundedCornerShape(18.dp),
         colors = OutlinedTextFieldDefaults.colors(
@@ -244,6 +270,14 @@ fun BankSearchBar(
             focusedTextColor = LightTextColor,
             unfocusedTextColor = LightTextColor
         ),
+        keyboardOptions = KeyboardOptions(
+            imeAction = ImeAction.Search
+        ),
+        keyboardActions = KeyboardActions(
+            onSearch = {
+                keyboardController?.hide()
+            }
+        ),
         textStyle = TextStyle(
             fontSize = 16.sp,
             fontFamily = KantumruyPro,
@@ -251,6 +285,77 @@ fun BankSearchBar(
         ),
         modifier = modifier.fillMaxWidth()
     )
+}
+
+@Composable
+fun EmptySearchState(
+    modifier: Modifier = Modifier,
+    query: String,
+    onClearSearch: () -> Unit
+) {
+    Surface(
+        shape = RoundedCornerShape(20.dp),
+        color = Color.White,
+        modifier = modifier.fillMaxWidth()
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(28.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.Center
+        ) {
+            Icon(
+                imageVector = Icons.Outlined.Search,
+                contentDescription = null,
+                tint = Color(0xFF9CA3AF),
+                modifier = Modifier.size(48.dp)
+            )
+
+            Spacer(modifier = Modifier.height(12.dp))
+
+            Text(
+                text = if (query.isNotBlank()) "No loans found for \"$query\"" else "No loans available in this category",
+                style = TextStyle(
+                    fontSize = 16.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = LightTextColor,
+                    fontFamily = KantumruyPro,
+                    textAlign = TextAlign.Center
+                )
+            )
+
+            Spacer(modifier = Modifier.height(6.dp))
+
+            Text(
+                text = "Try searching for a different bank name or loan title.",
+                style = TextStyle(
+                    fontSize = 14.sp,
+                    color = Color(0xFF6B7280),
+                    fontFamily = KantumruyPro,
+                    textAlign = TextAlign.Center
+                )
+            )
+
+            if (query.isNotBlank()) {
+                Spacer(modifier = Modifier.height(16.dp))
+                OutlinedButton(
+                    onClick = onClearSearch,
+                    shape = CircleShape
+                ) {
+                    Text(
+                        text = "Clear search",
+                        style = TextStyle(
+                            fontSize = 14.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = DarkGreenText,
+                            fontFamily = KantumruyPro
+                        )
+                    )
+                }
+            }
+        }
+    }
 }
 
 @Composable
