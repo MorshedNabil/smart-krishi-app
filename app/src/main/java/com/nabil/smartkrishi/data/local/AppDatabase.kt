@@ -6,11 +6,13 @@ import androidx.room.Room
 import androidx.room.RoomDatabase
 import androidx.room.TypeConverters
 import com.nabil.smartkrishi.data.local.converters.WeatherConverters
+import com.nabil.smartkrishi.data.local.dao.LoanDao
 import com.nabil.smartkrishi.data.local.dao.LocationDao
 import com.nabil.smartkrishi.data.local.dao.UserDao
 import com.nabil.smartkrishi.data.local.dao.WeatherDao
 import com.nabil.smartkrishi.data.local.entity.DistrictEntity
 import com.nabil.smartkrishi.data.local.entity.DivisionEntity
+import com.nabil.smartkrishi.data.local.entity.LoanEntity
 import com.nabil.smartkrishi.data.local.entity.UserEntity
 import com.nabil.smartkrishi.data.local.entity.VillageEntity
 import com.nabil.smartkrishi.data.local.entity.WeatherEntity
@@ -24,9 +26,10 @@ import com.nabil.smartkrishi.data.local.entity.WeatherEntity
         DivisionEntity::class,
         DistrictEntity::class,
         VillageEntity::class,
-        UserEntity::class
+        UserEntity::class,
+        LoanEntity::class
     ],
-    version = 4,
+    version = 5,
     exportSchema = false
 )
 @TypeConverters(WeatherConverters::class)
@@ -35,6 +38,7 @@ abstract class AppDatabase : RoomDatabase() {
     abstract fun weatherDao(): WeatherDao
     abstract fun locationDao(): LocationDao
     abstract fun userDao(): UserDao
+    abstract fun loanDao(): LoanDao
 
     companion object {
         @Volatile
