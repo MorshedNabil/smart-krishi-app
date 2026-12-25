@@ -8,8 +8,8 @@ import com.nabil.smartkrishi.data.remote.RetrofitClient
 import com.nabil.smartkrishi.data.remote.dto.LoginRequestDto
 import com.nabil.smartkrishi.data.remote.dto.RefreshTokenRequestDto
 import com.nabil.smartkrishi.data.remote.dto.SignUpRequestDto
-import com.nabil.smartkrishi.data.remote.dto.toDomain
-import com.nabil.smartkrishi.data.remote.dto.toEntity
+import com.nabil.smartkrishi.data.mapper.toDomain
+import com.nabil.smartkrishi.data.mapper.toEntity
 import com.nabil.smartkrishi.data.remote.error.ApiErrorHandler
 import com.nabil.smartkrishi.data.security.TokenManager
 import com.nabil.smartkrishi.domain.model.User

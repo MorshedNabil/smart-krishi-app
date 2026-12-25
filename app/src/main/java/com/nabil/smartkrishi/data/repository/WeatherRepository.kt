@@ -4,8 +4,8 @@ import android.util.Log
 import com.nabil.smartkrishi.data.local.dao.WeatherDao
 import com.nabil.smartkrishi.data.remote.ApiService
 import com.nabil.smartkrishi.data.remote.RetrofitClient
-import com.nabil.smartkrishi.data.remote.dto.toDomainModel
-import com.nabil.smartkrishi.data.remote.dto.toEntity
+import com.nabil.smartkrishi.data.mapper.toDomainModel
+import com.nabil.smartkrishi.data.mapper.toEntity
 import com.nabil.smartkrishi.domain.model.Weather
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map

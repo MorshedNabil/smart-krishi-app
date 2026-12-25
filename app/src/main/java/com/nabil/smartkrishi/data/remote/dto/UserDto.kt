@@ -1,12 +1,10 @@
 package com.nabil.smartkrishi.data.remote.dto
 
-import com.nabil.smartkrishi.data.local.entity.UserEntity
-import com.nabil.smartkrishi.domain.model.User
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
 /**
- * User DTOs representing user profile requests, responses, and Room/Domain mappers.
+ * User DTOs representing user profile requests and responses.
  */
 @Serializable
 data class UserResponseDto(
@@ -43,45 +41,3 @@ data class UserDto(
     @SerialName("updated_at")
     val updatedAt: String?
 )
-
-// ===================== Mapper Functions ========================
-
-/**
- * Mapper from UserDto to UserEntity.
- */
-fun UserDto.toEntity(): UserEntity {
-    val fName = firstName ?: ""
-    val lName = lastName ?: ""
-
-    return UserEntity(
-        serverId = id,
-        firstName = fName,
-        lastName = lName,
-        phone = phoneNumber ?: "",
-        lastLogin = updatedAt,
-        dateJoined = createdAt,
-        role = role ?: "user",
-        profileImage = profileImage,
-        villageId = villageId
-    )
-}
-
-/**
- * Mapper from UserDto to Domain Model User.
- */
-fun UserDto.toDomain(): User {
-    val fName = firstName ?: ""
-    val lName = lastName ?: ""
-
-    return User(
-        serverId = id,
-        firstName = fName,
-        lastName = lName,
-        phone = phoneNumber ?: "",
-        lastLogin = updatedAt,
-        dateJoined = createdAt,
-        role = role ?: "user",
-        profileImage = profileImage,
-        villageId = villageId
-    )
-}

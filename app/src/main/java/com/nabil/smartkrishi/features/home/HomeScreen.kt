@@ -76,7 +76,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.nabil.smartkrishi.R
 import com.nabil.smartkrishi.data.remote.dto.MarketPriceDto
-import com.nabil.smartkrishi.data.remote.dto.toMarketPriceDO
+import com.nabil.smartkrishi.data.mapper.toMarketPriceDO
 import com.nabil.smartkrishi.domain.model.MarketPrice
 import com.nabil.smartkrishi.ui.theme.DarkGreenText
 import com.nabil.smartkrishi.ui.theme.KantumruyPro
