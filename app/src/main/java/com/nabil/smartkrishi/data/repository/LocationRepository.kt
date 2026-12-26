@@ -7,7 +7,7 @@ import com.nabil.smartkrishi.data.local.entity.DivisionEntity
 import com.nabil.smartkrishi.data.local.entity.VillageEntity
 import com.nabil.smartkrishi.data.remote.ApiService
 import com.nabil.smartkrishi.data.remote.RetrofitClient
-import com.nabil.smartkrishi.data.remote.dto.toEntity
+import com.nabil.smartkrishi.data.mapper.toEntity
 import kotlinx.coroutines.flow.Flow
 
 /**

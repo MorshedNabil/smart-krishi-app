@@ -3,7 +3,7 @@ package com.nabil.smartkrishi.data.repository
 import android.util.Log
 import com.nabil.smartkrishi.data.remote.ApiService
 import com.nabil.smartkrishi.data.remote.RetrofitClient
-import com.nabil.smartkrishi.data.remote.dto.toMarketPriceDO
+import com.nabil.smartkrishi.data.mapper.toMarketPriceDO
 import com.nabil.smartkrishi.data.remote.error.ApiErrorHandler
 import com.nabil.smartkrishi.domain.model.MarketPrice
 
